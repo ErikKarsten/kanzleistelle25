@@ -4,9 +4,11 @@ import { Mail, Phone, ArrowRight, Instagram, Linkedin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import NeeleContactDrawer from "./NeeleContactDrawer";
 import neeleImage from "@/assets/neele-ehlers.webp";
+import { WinterScene, useChristmas } from "@/components/christmas/Christmas";
 import logo from "@/assets/logo.svg";
 
 const Footer = () => {
+  const christmas = useChristmas();
   const [drawerOpen, setDrawerOpen] = useState(false);
 
   return (
@@ -152,6 +154,7 @@ const Footer = () => {
           </a>
         </div>
       </div>
+      {christmas && <WinterScene />}
     </footer>
     </>
   );

@@ -173,3 +173,46 @@ All colors MUST be HSL.
 .dark .k24m-map .maplibregl-ctrl-group .maplibregl-ctrl-icon { filter: invert(1) brightness(1.4); }
 .dark .k24m-map .maplibregl-ctrl-attrib.maplibregl-compact:not(.maplibregl-compact-show) .maplibregl-ctrl-attrib-button { filter: invert(1); opacity: 0.5; }
 .dark .k24m-row-text em { color: #6ee7b7; }
+
+/* ---------- Weihnachten (Dezember bis 6. Januar) ---------- */
+.k24-bulb {
+  position: absolute;
+  top: 7px;
+  width: 7px;
+  height: 10px;
+  border-radius: 50% 50% 50% 50% / 60% 60% 42% 42%;
+  background: var(--c);
+  box-shadow: 0 0 6px 1px var(--c);
+  animation: k24-twinkle 2.6s ease-in-out infinite;
+}
+.k24-bulb::before {
+  content: "";
+  position: absolute;
+  left: 1.5px;
+  top: -2.5px;
+  width: 4px;
+  height: 3.5px;
+  border-radius: 1px;
+  background: #64748b;
+}
+@keyframes k24-twinkle {
+  0%, 100% { opacity: 1; box-shadow: 0 0 7px 2px var(--c); }
+  50% { opacity: 0.45; box-shadow: 0 0 2px 0 var(--c); }
+}
+.k24-winter { --k24-hill-back: #d5e0ee; --k24-hill-front: #ffffff; color: #b8c6d8; }
+.dark .k24-winter { --k24-hill-back: hsl(216 30% 17%); --k24-hill-front: hsl(215 26% 25%); color: #64748b; }
+.k24-star { transform-box: fill-box; transform-origin: center; animation: k24-star 3s ease-in-out infinite; filter: drop-shadow(0 0 4px #ffd166); }
+@keyframes k24-star { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.7; transform: scale(0.88); } }
+.k24-window { filter: drop-shadow(0 0 5px #ffd166); }
+.k24-smoke circle { transform-box: fill-box; transform-origin: center; animation: k24-smoke 4s ease-out infinite; opacity: 0; }
+.k24-smoke circle:nth-child(2) { animation-delay: 1.3s; }
+.k24-smoke circle:nth-child(3) { animation-delay: 2.6s; }
+@keyframes k24-smoke {
+  0% { opacity: 0; transform: translate(0, 8px) scale(0.6); }
+  25% { opacity: 0.7; }
+  100% { opacity: 0; transform: translate(6px, -14px) scale(1.4); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .k24-bulb, .k24-star, .k24-smoke circle { animation: none; }
+  .k24-smoke circle { opacity: 0.5; }
+}

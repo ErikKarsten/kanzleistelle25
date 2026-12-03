@@ -7,6 +7,7 @@ import { Menu, X, User, LayoutDashboard, LogOut, Building2, Settings, Instagram 
 import { useAuth } from "@/contexts/AuthContext";
 import logo from "@/assets/logo.svg";
 import ThemeToggle from "@/components/ThemeToggle";
+import { FairyLights, SantaHat, useChristmas } from "@/components/christmas/Christmas";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -16,6 +17,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 
 const Header = () => {
+  const christmas = useChristmas();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const navigate = useNavigate();
   const queryClient = useQueryClient();
@@ -42,8 +44,12 @@ const Header = () => {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+      {christmas && <FairyLights />}
       <div className="container flex h-16 items-center justify-between">
-        <Link to="/" className="flex items-center gap-2">
+        <Link to="/" className="relative flex items-center gap-2">
+          {christmas && (
+            <SantaHat className="pointer-events-none absolute -left-[9px] -top-[9px] z-10 w-[25px] -rotate-[16deg] drop-shadow-sm" />
+          )}
           <img src={logo} alt="Kanzleistelle24" className="h-7 w-auto max-w-none dark:brightness-0 dark:invert" />
         </Link>
 

@@ -1,6 +1,7 @@
 import { ReactNode } from "react";
 import { useLocation } from "react-router-dom";
 import { ThemeProvider } from "next-themes";
+import { Snowfall, useChristmas } from "@/components/christmas/Christmas";
 
 /** Bereiche, die immer hell bleiben (interne Dashboards) */
 export const isLightOnlyPath = (path: string) =>
@@ -9,6 +10,7 @@ export const isLightOnlyPath = (path: string) =>
 /** Hell/Dunkel für die öffentliche Website – Auswahl wird im Browser gespeichert */
 const ThemeRoot = ({ children }: { children: ReactNode }) => {
   const { pathname } = useLocation();
+  const christmas = useChristmas();
   return (
     <ThemeProvider
       attribute="class"
@@ -19,6 +21,7 @@ const ThemeRoot = ({ children }: { children: ReactNode }) => {
       disableTransitionOnChange
     >
       {children}
+      {christmas && !isLightOnlyPath(pathname) && <Snowfall />}
     </ThemeProvider>
   );
 };
